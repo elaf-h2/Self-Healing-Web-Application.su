@@ -1,0 +1,32 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+.login-box{
+    width: 100%;
+    max-width: 360px;
+}
+
+.stat-card{
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.chart-box{
+    position: relative;
+    height: 260px;
+    width: 100%;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+    .chart-box {
+        height: 200px;
+    }
+}
