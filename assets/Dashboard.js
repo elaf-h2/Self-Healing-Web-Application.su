@@ -26,10 +26,10 @@ function renderCharts(chartsData) {
         responseTimeChartInstance = new Chart(lineCanvas, {
             type: 'line',
             data: {
-                labels: chartsData?.labels  [],
+                labels: chartsData?.labels ||  [],
                 datasets: [{
                     label: 'Response Time (s)',
-                    data: chartsData?.response_times  [],
+                    data: chartsData?.response_times || [],
                     borderColor: '#1f6feb',
                     backgroundColor: 'rgba(31, 111, 235, 0.15)',
                     tension: 0.25,
@@ -72,13 +72,13 @@ function renderCharts(chartsData) {
 }
 
 function renderTables() {
-    const searchVal = (document.getElementById('searchInput')?.value'').trim().toLowerCase();
-    const errorVal = (document.getElementById('errorFilter')?.value'').trim();
-    const statusVal = (document.getElementById('statusFilter')?.value'').trim();
+    const searchVal = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+    const errorVal = (document.getElementById('errorFilter')?.value || '').trim();
+    const statusVal = (document.getElementById('statusFilter')?.value || '').trim();
 
     const filteredFailures = dashboardState.failures.filter(f => {
-        const matchesError = !errorVal  f.error_type===errorVal;
-        const matchesStatus = !statusVal  f.status===statusVal;
+        const matchesError = !errorVal ||  f.error_type===errorVal;
+        const matchesStatus = !statusVal ||  f.status===statusVal;
         const matchesSearch = !searchVal  [
             f.id,
             f.request_id,
@@ -91,8 +91,8 @@ function renderTables() {
         return matchesError && matchesStatus && matchesSearch;
     });
     const filteredRecoveries = dashboardState.recoveries.filter(r => {
-        const matchesError = !errorVal  r.error_type === errorVal;
-        const matchesStatus = !statusVal  r.result === statusVal;
+        const matchesError = !errorVal || r.error_type === errorVal;
+        const matchesStatus = !statusVal ||  r.result === statusVal;
         const matchesSearch = !searchVal  [
             r.id,
             r.failure_id,
@@ -151,10 +151,10 @@ async function initDashboard() {
         const data = await res.json();
 
         if (!res.ok) {
-            throw new Error(data.error  'Error loading dashboard data');
+            throw new Error(data.error || 'Error loading dashboard data');
         }
 
-        const m = data.metrics{};
+        const m = data.metrics ||{};
         document.getElementById('totalRequests').textContent = m.total_requests ?? 0;
         document.getElementById('avgResponseTime').textContent = m.avg_response_time ?? 0;
         document.getElementById('errorRate').textContent = (m.error_rate ?? 0) + '%';
@@ -166,7 +166,7 @@ async function initDashboard() {
             updatedEl.textContent = 'Updated: ' + new Date().toLocaleTimeString();
         }
 
-        renderCharts(data.charts  {});
+        renderCharts(data.charts || {});
 
         dashboardState.failures = Array.isArray(data.failures) ? data.failures : [];
         dashboardState.recoveries = Array.isArray(data.recoveries) ? data.recoveries : [];
